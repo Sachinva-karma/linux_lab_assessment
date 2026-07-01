@@ -1,0 +1,19 @@
+Storage Health Assessment and Documentation
+
+1. Available Storage Devices:
+   - The 'lsblk' command revealed the primary block storage devices attached to the system. The physical disks and their associated partitions are correctly recognized by the OS and available for mounting.
+
+2. Mounted File Systems and Disk Usage:
+   - Using 'df -h', I assessed the current mounted partitions (such as the root '/' directory). 
+   - Disk usage statistics indicate that the system has adequate available storage. No partitions are currently operating near 100% capacity, which means there is no immediate risk of a "disk full" system crash.
+
+3. Inode Utilization:
+   - The 'df -i' command confirmed that inode usage is well within safe limits across all mounted file systems. There is a vast amount of free inodes remaining, ensuring the system can continue creating new files without interruption.
+
+4. Storage Health Observations:
+   - Overall storage health is optimal. The foundational storage layer is stable, read/write capacities are unhindered by space constraints, and the file system structure is intact.
+
+5. Recommendations for Improving Storage Utilization:
+   - Implement log rotation (using logrotate) to prevent application logs from consuming excessive disk space over time.
+   - Set up automated monitoring and alerts to notify administrators if disk usage or inode capacity exceeds an 80% threshold.
+   - For future deployments, consider using LVM (Logical Volume Manager) to allow for dynamic resizing of partitions as storage needs grow.

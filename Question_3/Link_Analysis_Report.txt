@@ -1,0 +1,20 @@
+File System and Link Analysis Report
+
+1. Inode Observations:
+   - When checking the file data, 'original_file.txt' and 'hard_link.txt' shared the identical inode number of 27070805.
+   - The symbolic link 'sym_link.txt' was assigned a completely distinct inode number, 27070871.
+
+2. Comparison Between Links:
+   - Hard Link: Functions as an identical duplicate pointer to the same physical data block on the disk. The system treats it exactly like the original file.
+   - Symbolic Link (Symlink): Operates purely as a shortcut path. It contains no actual file data, just a text reference pointing toward 'original_file.txt'.
+
+3. Metadata Collected (via 'ls -li'):
+   - The detailed list command showed that the initial link count for the original file and hard link was 2, confirming they share the data block. The symlink explicitly displayed an arrow (->) pointing to its target file, highlighting its nature as a shortcut.
+
+4. Effect of Deleting the Original File:
+   - Hard Link: Retained full functionality. Viewing the file successfully displayed "Hello Linux" because the physical data block is preserved as long as at least one hard link points to it.
+   - Symbolic Link: Instantly broke upon deletion of the source. Trying to read it threw a "No such file or directory" error because the shortcut was pointing to a filename that had been erased.
+
+5. Conclusions:
+   - Implementing hard links provides a safeguard against accidental data loss, as the actual content survives the deletion of the original filename.
+   - Symbolic links are convenient for referencing files, but they are highly vulnerable to breaking if the target file is relocated or removed.

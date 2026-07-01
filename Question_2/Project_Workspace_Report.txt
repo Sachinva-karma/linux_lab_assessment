@@ -1,0 +1,17 @@
+Secure Project Workspace Setup Report
+
+1. Directory Structure:
+   - project_workspace/
+
+2. Umask Value Used:
+   - 022
+
+3. File Permissions:
+   - Before modification (project_workspace): drwxr-xr-x (755)
+   - After modification (project_workspace): drwxrwx--- (770)
+
+4. Ownership Details:
+   - User is set to sachinrana and group is set to staff.
+
+5. Explanation of Permissions protecting data:
+   By configuring the 'project_workspace' directory permissions to 770, I have guaranteed that only the file owner and members of the authorized group have the ability to read, write, and execute files within it. Access for all other users is completely revoked (represented by the ---), effectively securing the project data from unauthorized access or modification.
